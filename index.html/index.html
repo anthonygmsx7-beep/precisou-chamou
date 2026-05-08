@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Precisou Chamou | Entrega Rápida</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#eef2f7,#f8fbff);
+color:#222;
+transition:.3s;
+}
+
+/* HEADER */
+header{
+background:rgba(0,0,0,0.9);
+backdrop-filter:blur(10px);
+color:#fff;
+padding:15px 25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+height:42px;
+border-radius:10px;
+}
+
+.cart-btn{
+background:#fff;
+color:#000;
+padding:10px 15px;
+border-radius:14px;
+cursor:pointer;
+font-weight:700;
+transition:.2s;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.cart-btn:hover{
+transform:scale(1.05);
+}
+
+.theme-toggle{
+background:#fff;
+border:none;
+padding:10px 12px;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+.theme-toggle:hover{
+transform:scale(1.08);
+}
+
+/* BANNER */
+.banner{
+background:linear-gradient(135deg,#4f7fa3,#000);
+color:#fff;
+padding:60px 20px;
+text-align:center;
+border-bottom-left-radius:30px;
+border-bottom-right-radius:30px;
+}
+
+.banner h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.banner p{
+opacity:.9;
+}
+
+.banner button{
+margin-top:20px;
+padding:14px 24px;
+border:none;
+background:#fff;
+color:#000;
+font-weight:700;
+border-radius:14px;
+cursor:pointer;
+transition:.3s;
+}
+
+.banner button:hover{
+transform:translateY(-2px);
+}
+
+/* TÍTULOS */
+.section-title{
+font-size:28px;
+font-weight:700;
+padding:25px 20px 5px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:22px;
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(12px);
+border-radius:24px;
+padding:18px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-5px) scale(1.02);
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.card img{
+height:140px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+/* BADGE */
+.badge{
+position:absolute;
+top:12px;
+left:12px;
+background:#ff3d00;
+color:#fff;
+padding:5px 10px;
+font-size:12px;
+border-radius:10px;
+font-weight:700;
+}
+
+/* ESTRELAS */
+.stars{
+color:#ffc107;
+font-size:15px;
+margin-top:5px;
+}
+
+/* PREÇO */
+.price{
+color:#4f7fa3;
+font-weight:700;
+margin:10px 0;
+font-size:20px;
+}
+
+/* BOTÕES */
+.buy{
+background:#000;
+color:#fff;
+border:none;
+padding:12px;
+border-radius:14px;
+cursor:pointer;
+width:100%;
+margin-top:8px;
+font-weight:700;
+transition:.2s;
+}
+
+.buy:hover{
+transform:scale(1.02);
+}
+
+.whatsapp{
+background:#25d366;
+color:#fff;
+border:none;
+padding:12px;
+border-radius:14px;
+cursor:pointer;
+width:100%;
+margin-top:8px;
+font-weight:700;
+}
+
+/* INPUT QUANTIDADE */
+.qty-box{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:10px;
+}
+
+.qty-box input{
+width:70px;
+padding:10px;
+border-radius:12px;
+border:1px solid #ddd;
+text-align:center;
+font-weight:700;
+outline:none;
+}
+
+/* OVERLAY */
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.45);
+backdrop-filter:blur(4px);
+opacity:0;
+pointer-events:none;
+transition:.3s;
+z-index:998;
+}
+
+.overlay.active{
+opacity:1;
+pointer-events:all;
+}
+
+/* CARRINHO */
+.cart-panel{
+position:fixed;
+right:-420px;
+top:0;
+width:400px;
+max-width:100%;
+height:100%;
+background:rgba(255,255,255,.96);
+backdrop-filter:blur(15px);
+padding:20px;
+transition:.35s ease;
+z-index:999;
+display:flex;
+flex-direction:column;
+box-shadow:-10px 0 30px rgba(0,0,0,.15);
+overflow:hidden;
+}
+
+.cart-panel.open{
+right:0;
+}
+
+.cart-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-bottom:15px;
+border-bottom:1px solid rgba(0,0,0,.08);
+margin-bottom:15px;
+}
+
+.cart-header h3{
+font-size:26px;
+}
+
+.close-cart{
+border:none;
+background:#000;
+color:#fff;
+width:38px;
+height:38px;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+}
+
+#cartItems{
+flex:1;
+overflow:auto;
+padding-right:5px;
+}
+
+/* ITEM */
+.cart-item{
+background:#fff;
+border-radius:18px;
+padding:14px;
+margin-bottom:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.06);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.cart-info{
+flex:1;
+}
+
+.cart-info h4{
+font-size:15px;
+margin-bottom:4px;
+}
+
+.cart-type{
+font-size:12px;
+opacity:.7;
+}
+
+.cart-price{
+font-weight:700;
+color:#4f7fa3;
+font-size:15px;
+}
+
+.cart-qty{
+display:flex;
+align-items:center;
+gap:8px;
+background:#f3f5f8;
+padding:5px 10px;
+border-radius:12px;
+}
+
+.qty-btn{
+border:none;
+width:28px;
+height:28px;
+border-radius:8px;
+background:#000;
+color:#fff;
+cursor:pointer;
+font-size:16px;
+font-weight:700;
+}
+
+.qty-number{
+font-weight:700;
+min-width:20px;
+text-align:center;
+}
+
+/* TOTAL */
+#total{
+margin-top:15px;
+padding:15px;
+background:#f3f5f8;
+border-radius:16px;
+font-size:16px;
+line-height:1.7;
+}
+
+/* CUPOM */
+.cupom-box{
+display:flex;
+gap:10px;
+margin-top:15px;
+}
+
+.cupom-box input{
+flex:1;
+padding:12px;
+border-radius:12px;
+border:1px solid #ddd;
+outline:none;
+}
+
+.cupom-box button{
+background:#000;
+color:#fff;
+border:none;
+padding:12px 16px;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+}
+
+.cupom-msg{
+margin-top:8px;
+font-size:14px;
+font-weight:600;
+}
+
+/* DARK MODE */
+body.dark{
+background:#0f1115;
+color:#eee;
+}
+
+body.dark .card{
+background:#1c1f26;
+border:1px solid #2a2f3a;
+}
+
+body.dark header{
+background:#000;
+}
+
+body.dark .cart-panel{
+background:#181b22;
+color:#fff;
+}
+
+body.dark .cart-item{
+background:#232833;
+}
+
+body.dark #total{
+background:#232833;
+}
+
+body.dark .cart-qty{
+background:#2d3442;
+}
+
+body.dark .cupom-box input{
+background:#232833;
+border:1px solid #2d3442;
+color:#fff;
+}
+
+body.dark .qty-box input{
+background:#232833;
+border:1px solid #2d3442;
+color:#fff;
+}
+
+@media(max-width:600px){
+
+.banner h1{
+font-size:28px;
+}
+
+.section-title{
+font-size:22px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<header>
+
+<div class="logo">
+<img src="loading.jpeg">
+<h3>Precisou Chamou</h3>
+</div>
+
+<div style="display:flex;gap:10px;align-items:center;">
+<button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+<div class="cart-btn" onclick="toggleCart()">
+🛒 <span id="cartCount">0</span>
+</div>
+</div>
+
+</header>
+
+<div class="banner">
+<h1>🚚 Entrega Rápida em até 30 minutos</h1>
+<p>Água gelada direto na sua casa</p>
+
+<button onclick="scrollToProducts()">
+Comprar Agora
+</button>
+</div>
+
+<div class="section-title">🔥 Mais vendidos</div>
+<div class="grid" id="best"></div>
+
+<div class="section-title">💎 Linha Premium</div>
+<div class="grid" id="premium"></div>
+
+<div class="section-title">🥤 Copos Lacrados</div>
+<div class="grid" id="copos"></div>
+
+<div class="section-title">🍓 Águas Saborizadas</div>
+<div class="grid" id="sabores"></div>
+
+<div class="section-title">🎨 Produto Personalizável</div>
+<div class="grid" id="custom"></div>
+
+<div class="section-title" id="produtos">🛒 Todos Produtos</div>
+<div class="grid" id="catalog"></div>
+
+<!-- CARRINHO -->
+<div class="cart-panel" id="cartPanel">
+
+<div class="cart-header">
+<h3>Seu Carrinho</h3>
+<button class="close-cart" onclick="closeCart()">✕</button>
+</div>
+
+<div id="cartItems"></div>
+
+<div class="cupom-box">
+<input type="text" id="cupom" placeholder="Digite seu cupom">
+<button onclick="applyCoupon()">Aplicar</button>
+</div>
+
+<div id="cupomMsg" class="cupom-msg"></div>
+
+<div id="total"></div>
+
+<button class="whatsapp" onclick="sendOrder()">
+Enviar Pedido
+</button>
+
+</div>
+
+<script>
+
+/* CARRINHO */
+let cart=[]
+let discount=0
+let couponUsed=false
+
+function toggleCart(){
+document.getElementById('cartPanel').classList.toggle('open')
+document.getElementById('overlay').classList.toggle('active')
+}
+
+function closeCart(){
+document.getElementById('cartPanel').classList.remove('open')
+document.getElementById('overlay').classList.remove('active')
+}
+
+/* ANIMAÇÃO */
+function animateCart(){
+
+const btn=document.querySelector('.cart-btn')
+
+btn.style.transform='scale(1.12)'
+
+setTimeout(()=>{
+btn.style.transform='scale(1)'
+},200)
+
+}
+
+/* ADICIONAR */
+function addCart(name,price,type='',qty=1){
+
+const existing=cart.find(
+p=>p.name===name && p.type===type
+)
+
+if(existing){
+existing.qty+=qty
+}else{
+cart.push({
+name,
+price:Number(price),
+type,
+qty
+})
+}
+
+updateCart()
+animateCart()
+
+}
+
+/* DIMINUIR */
+function decreaseItem(index){
+
+if(cart[index].qty>1){
+cart[index].qty--
+}else{
+cart.splice(index,1)
+}
+
+updateCart()
+
+}
+
+/* AUMENTAR */
+function increaseItem(index){
+
+cart[index].qty++
+updateCart()
+
+}
+
+/* ATUALIZAR */
+function updateCart(){
+
+let total=0
+
+const el=document.getElementById('cartItems')
+
+el.innerHTML=''
+
+cart.forEach((p,index)=>{
+
+const subtotal=p.price*p.qty
+
+total+=subtotal
+
+el.innerHTML+=`
+
+<div class="cart-item">
+
+<div class="cart-info">
+
+<h4>${p.name}</h4>
+
+${p.type ? `<div class="cart-type">${p.type}</div>` : ''}
+
+<div class="cart-price">
+R$ ${p.price.toFixed(2)} cada
+</div>
+
+</div>
+
+<div>
+
+<div class="cart-qty">
+
+<button class="qty-btn" onclick="decreaseItem(${index})">−</button>
+
+<div class="qty-number">${p.qty}x</div>
+
+<button class="qty-btn" onclick="increaseItem(${index})">+</button>
+
+</div>
+
+<div style="margin-top:8px;font-size:13px;font-weight:700;text-align:center">
+R$ ${subtotal.toFixed(2)}
+</div>
+
+</div>
+
+</div>
+
+`
+
+})
+
+let final=total
+
+if(discount>0){
+final=total-(total*discount)
+}
+
+const totalItems=cart.reduce((acc,item)=>acc+item.qty,0)
+
+document.getElementById('cartCount').innerText=totalItems
+
+document.getElementById('total').innerHTML=
+`
+<div>🧾 Subtotal: <strong>R$ ${total.toFixed(2)}</strong></div>
+
+${discount>0 ? `
+<div>🎟️ Desconto: <strong>${discount*100}%</strong></div>
+` : ''}
+
+<div style="font-size:22px;margin-top:5px">
+💰 Total: <strong>R$ ${final.toFixed(2)}</strong>
+</div>
+`
+
+}
+
+/* CUPOM */
+function applyCoupon(){
+
+let code=document.getElementById('cupom').value.trim()
+
+let msg=document.getElementById('cupomMsg')
+
+if(couponUsed){
+
+msg.innerHTML='⚠️ Cupom já utilizado'
+msg.style.color='red'
+return
+
+}
+
+if(code==='PRECISOU50'){
+
+discount=0.5
+couponUsed=true
+
+msg.innerHTML='🎉 Cupom aplicado! 50% OFF'
+msg.style.color='limegreen'
+
+updateCart()
+
+}else{
+
+msg.innerHTML='❌ Cupom inválido'
+msg.style.color='red'
+
+}
+
+}
+
+/* PEDIDO */
+function sendOrder(){
+
+if(cart.length===0){
+alert('Seu carrinho está vazio')
+return
+}
+
+let total=0
+let pedido=''
+
+cart.forEach(p=>{
+
+const subtotal=p.price*p.qty
+
+pedido+=
+`• ${p.name} ${p.type ? '('+p.type+')' : ''} - ${p.qty}x - R$ ${subtotal.toFixed(2)}%0A`
+
+total+=subtotal
+
+})
+
+let final=total
+
+if(discount>0){
+final=total-(total*discount)
+}
+
+const assunto=encodeURIComponent('Novo Pedido - Precisou Chamou')
+
+const mensagem=
+`Olá, segue um novo pedido:%0A%0A`+
+pedido+
+`%0A🧾 Subtotal: R$ ${total.toFixed(2)}`+
+`%0A💰 Total: R$ ${final.toFixed(2)}`+
+`%0A%0AObrigado pela preferência!`
+
+window.open(
+`https://mail.google.com/mail/?view=cm&fs=1&to=precisochamou94@gmail.com&su=${assunto}&body=${mensagem}`,
+'_blank'
+)
+
+}
+
+/* ESTRELAS */
+function getStars(rating=4){
+return '⭐'.repeat(rating)+'☆'.repeat(5-rating)
+}
+
+/* CARD */
+function createCard(p,type=''){
+
+return `
+<div class="card ${type}">
+
+${p.best ? '<div class="badge">🔥 Mais vendido</div>' : ''}
+
+<img src="${p.img}">
+
+<h4>${p.name}</h4>
+
+<div class="stars">${getStars(p.rating)}</div>
+
+<div class="price">R$ ${p.price}</div>
+
+<div class="qty-box">
+
+<input type="number"
+id="qty-${p.name}"
+min="1"
+value="1">
+
+<button class="buy"
+onclick="
+addCart(
+'${p.name}',
+'${p.price}',
+'',
+Number(document.getElementById('qty-${p.name}').value)
+)
+">
+Adicionar
+</button>
+
+</div>
+
+<button class="whatsapp"
+onclick="window.open('https://wa.me/?text=Quero ${p.name}')">
+WhatsApp
+</button>
+
+</div>
+`
+
+}
+
+/* GALÃO */
+function createGalaoCard(p){
+
+return `
+<div class="card">
+
+<div class="badge">💧 Essencial</div>
+
+<img src="${p.img}">
+
+<h4>${p.name}</h4>
+
+<div class="stars">⭐⭐⭐⭐⭐</div>
+
+<div class="price">Novo: R$ ${p.price}</div>
+<button class="buy" onclick="addCart('${p.name}','${p.price}','Novo')">
+Comprar
+</button>
+
+<div class="price">Refil: R$ ${p.refil}</div>
+<button class="buy"
+style="background:#4f7fa3"
+onclick="addCart('${p.name}','${p.refil}','Refil')">
+Reabastecer
+</button>
+
+<div class="price">Plano: R$ 65.90</div>
+<button class="buy"
+style="background:#00c853"
+onclick="addCart('${p.name}','65.90','Plano')">
+Assinar
+</button>
+
+</div>
+`
+
+}
+
+/* PRODUTOS */
+const best=[
+{name:'Água saborizada Abacaxi com Hortelã 500ml',img:'agua.abacaxicomhortelã.png',price:'4.00',rating:5,best:true},
+{name:'Água Mineral 500ml',img:'garrafa.png',price:'1.85',rating:4,best:true},
+{name:'Água Alcalina 1L',img:'shampoo.jpeg',price:'3.50',rating:4}
+]
+
+const premium=[
+{name:'Água Premium 250ml',img:'garrafapremium.png',price:'3.90',rating:5,best:true},
+{name:'Água Premium 500ml',img:'garrafapremium.png',price:'4.90',rating:5,best:true},
+{name:'Água Premium 1L',img:'shampoo.jpeg',price:'7.00',rating:4},
+{name:'Água Premium 2L',img:'galão2.png',price:'10.00',rating:4},
+{name:'Água Premium 5L',img:'galão5.png',price:'18.00',rating:5},
+{name:'Copo Premium 300ml',img:'copos_premium.png',price:'3.90',rating:5,best:true}
+]
+
+const copos=[
+{name:'Copo Água Mineral 300ml',img:'copos.png',price:'1.50',rating:4},
+{name:'Copo Água Alcalina 300ml',img:'copos.png',price:'1.90',rating:3},
+{name:'Copo Água com gás 300ml',img:'copos.png',price:'2.00',rating:4},
+{name:'Copo Premium 300ml',img:'copos_premium.png',price:'3.90',rating:5,best:true}
+]
+
+const sabores=[
+{name:'Morango 500ml',img:'agua.morango.png',price:'4.00',rating:5,best:true},
+{name:'Limão 500ml',img:'agua.limão.png',price:'4.00',rating:4},
+{name:'Laranja 500ml',img:'agua.laranja.png',price:'4.00',rating:4},
+{name:'Maracujá 500ml',img:'agua.maracuja.png',price:'4.00',rating:5},
+{name:'Frutas Vermelhas 500ml',img:'agua.frutasvermelhas.png',price:'4.00',rating:5,best:true}
+]
+
+const custom=[
+{name:'Copo Personalizado 200ml',img:'copologo.png',price:'4.50',rating:5},
+{name:'Copo Personalizado 350ml',img:'copologo.png',price:'4.70',rating:5},
+{name:'Garrafa Personalizada 500ml',img:'garrafalogo.png',price:'4.90',rating:4},
+{name:'Garrafa Personalizada 750ml',img:'garrafalogo.png',price:'5.90',rating:5}
+]
+
+const galao20={
+name:'Galão 20L',
+img:'galão20.png',
+price:'17.00',
+refil:'7.00'
+}
+
+const all=[...best,...premium,...copos,...sabores,...custom]
+
+/* RENDER */
+document.getElementById('best').innerHTML=
+best.map(createCard).join('')
+
+document.getElementById('premium').innerHTML=
+premium.map(p=>createCard(p,'premium-card')).join('')+
+createGalaoCard(galao20)
+
+document.getElementById('copos').innerHTML=
+copos.map(createCard).join('')
+
+document.getElementById('sabores').innerHTML=
+sabores.map(createCard).join('')
+
+document.getElementById('custom').innerHTML=
+custom.map(createCard).join('')
+
+document.getElementById('catalog').innerHTML=
+all.map(createCard).join('')+
+createGalaoCard(galao20)
+
+/* SCROLL */
+function scrollToProducts(){
+document.getElementById('produtos').scrollIntoView({
+behavior:'smooth'
+})
+}
+
+/* TEMA */
+function toggleTheme(){
+
+const body=document.body
+const btn=document.querySelector('.theme-toggle')
+
+body.classList.toggle('dark')
+
+if(body.classList.contains('dark')){
+
+localStorage.setItem('theme','dark')
+btn.innerText='☀️'
+
+}else{
+
+localStorage.setItem('theme','light')
+btn.innerText='🌙'
+
+}
+
+}
+
+function loadTheme(){
+
+const saved=localStorage.getItem('theme')
+
+const prefersDark=
+window.matchMedia('(prefers-color-scheme: dark)').matches
+
+const btn=document.querySelector('.theme-toggle')
+
+if(saved==='dark'||(!saved&&prefersDark)){
+
+document.body.classList.add('dark')
+btn.innerText='☀️'
+
+}else{
+
+btn.innerText='🌙'
+
+}
+
+}
+
+loadTheme()
+
+</script>
+
+</body>
+</html>
